@@ -1,0 +1,92 @@
+/* Basic Setup */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+}
+
+h1 {
+    margin-bottom: 0;
+}
+h2 {
+    margin-top: 5px;
+    font-weight: 400;
+    color: #555;
+}
+
+/* Game Board Grid */
+#gameboard {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 8px;
+    margin-top: 20px;
+    position: relative;
+}
+
+/* Individual Cells */
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: #fff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem; /* Makes X and O large */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cell:not(.x):not(.o):hover {
+    background-color: #f0f0f0;
+}
+
+/* Player and AI Marks */
+.cell.x {
+    color: #007BFF; /* Blue */
+    cursor: not-allowed;
+}
+
+.cell.o {
+    color: #DC3545; /* Red */
+    cursor: not-allowed;
+}
+
+/* End Game Message */
+#endgame-message {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+#endgame-message.hidden {
+    display: none;
+}
+
+#restartButton {
+    background-color: #28A745; /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#restartButton:hover {
+    background-color: #218838;
+}
